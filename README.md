@@ -28,67 +28,63 @@ In India, particularly in rural and semi-urban areas of **Andhra Pradesh** and *
 
 ## 2. Technology Stack
 
-Built strictly to be lightweight, zero-dependency, and accessible on any device:
-- **HTML5:** Semantic, accessible markup with proper headings and ARIA attributes.
-- **CSS3:** Custom responsive education design system (Navy `#0A2540`, Royal Blue `#1E40AF`, White, and Teal `#0D9488`). No heavy CSS frameworks.
-- **Vanilla JavaScript (ES6+):** Pure client-side logic for the matching engine, state management, modal dialogs, and bilingual dictionary.
-- **Local Storage:** Client-side persistence for bookmarks and document checklist progress without external database dependencies.
+Modern, responsive, client-side educational technology stack with zero backend tracking:
+- **React 19 + TypeScript:** Component-based architecture with strict type safety.
+- **Vite:** Fast development server and optimized production bundling.
+- **Tailwind CSS:** Consistent design system preserving the SCHOLAR GATE palette (Navy `#0A2540`, Royal Blue `#1E40AF`, Teal `#0D9488`, White `#FFFFFF`).
+- **React Router:** Seamless client-side routing across all 6 pages.
+- **Lucide React & Framer Motion:** Clean vector iconography and subtle, accessible UI transitions.
+- **Local Storage:** Client-side persistence for bookmarks, student profiles, language preference, and document checklist progress.
 - **JSON:** Structured datasets for verified government scholarship schemes and sample demonstration student profiles.
 
 ---
 
-## 3. Project Directory Structure (Multi-Page Architecture)
+## 3. Project Directory Structure
 
-```
+```text
 scholar-gate/
-├── index.html               # Home landing page: Hero, How It Works, Featured Flagships, Regional Portals
-├── find-scholarships.html   # Dedicated 3-Step Student Eligibility Checker Wizard
-├── scholarships.html        # Comprehensive Scholarship Catalog & Filter/Search Engine
-├── saved.html               # Saved Scholarships & Document Checklist Tracker
-├── faq.html                 # Comprehensive 18-Topic FAQ & Official Helplines Directory
-├── about.html               # Community Service Project (CSP) Mission & Team Roles
-├── css/
-│   └── styles.css           # Premium education design system (Navy #0A2540, Royal Blue #1E40AF, Teal #0D9488)
-├── js/
-│   ├── app.js               # Multi-page controller, cross-page state, real-time matching & FAQ filter
-│   ├── data.js              # Embedded dataset fallback & async loader
-│   ├── matching.js          # Deterministic eligibility rule engine & match evaluation
-│   ├── storage.js           # LocalStorage client-side persistence (bookmarks & checklist state)
-│   └── translations.js      # Centralized English / Telugu (తెలుగు) bilingual dictionary
-├── data/
-│   ├── scholarships.json    # 10 verified government scholarship scheme records
-│   └── demo-profiles.json   # 5 sample test profiles (Profiles A–E)
-├── scripts/
-│   └── validate_multipage.js# Automated validation script verifying all 6 pages
-├── scholar-gate-mvp.zip     # Portable project distribution bundle
-└── README.md                # Project documentation & presentation guide
+├── public/
+│   └── assets/
+├── src/
+│   ├── components/
+│   │   ├── layout/          # Layout shell & Footer
+│   │   ├── navigation/      # Navbar & DemoProfileBar
+│   │   ├── scholarships/    # ScholarshipCard, Details/Checklist Modal, DemoDataModal
+│   │   └── ui/              # StatusBadge & ToastContainer
+│   ├── context/             # AppContext global state & bilingual helpers
+│   ├── data/                # scholarships.json, demo-profiles.json, faq.ts, translations.ts
+│   ├── pages/               # Home, FindScholarships, ScholarshipCatalog, SavedScholarships, FAQ, About
+│   ├── services/            # matching.ts (rule engine) & storage.ts (LocalStorage persistence)
+│   ├── styles/              # index.css (Tailwind CSS theme & base styles)
+│   ├── types/               # TypeScript interfaces
+│   ├── utils/               # Formatting helpers
+│   ├── App.tsx              # Router configuration
+│   └── main.tsx             # Entry point
+├── data/                    # Original JSON reference datasets
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
 ```
 
 ---
 
 ## 4. How to Run Locally
 
-Because the portal fetches external JSON files (`data/scholarships.json` and `data/demo-profiles.json`), modern web browsers enforce security restrictions (CORS) when opening HTML directly via `file:///`. *Note: Even if opened via `file:///`, SCHOLAR GATE includes built-in fallback data in `js/data.js` so it still operates!*
+Install dependencies and start the Vite development server:
 
-For the best experience, run a local development server using any of the following standard commands:
-
-### Option A: Using Python 3 (Recommended)
-Open your terminal or command prompt in the `scholar-gate` folder and run:
 ```bash
-python -m http.server 8000
-```
-Then open your browser and navigate to:
-```
-http://localhost:8000
+npm install
+npm run dev
 ```
 
-### Option B: Using Node.js / npx
+To create and preview a production build:
+
 ```bash
-npx serve .
+npm run build
+npm run preview
 ```
-
-### Option C: VS Code Live Server
-Right-click on `index.html` in VS Code and select **"Open with Live Server"**.
 
 ---
 
